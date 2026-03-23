@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Convenio Gas — Somos SERVIU Araucanía</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f4f6f9;
+    --surface: #ffffff;
+    --text: #1a2332;
+    --muted: #64748b;
+    --border: #e2e8f0;
+    --gasco-primary: #0055a5;
+    --gasco-accent: #e8003d;
+    --gasco-light: #e8f0fb;
+    --lipigas-primary: #f5a800;
+    --lipigas-dark: #1a4b8c;
+    --lipigas-light: #fffbec;
+    --green: #0d9e6e;
+    --radius: 16px;
+    --shadow: 0 4px 24px rgba(0,0,0,0.08);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+  }
+
+  /* ── HEADER ── */
+  .header {
+    background: linear-gradient(135deg, #0a2d5e 0%, #1354a0 60%, #0d7dd1 100%);
+    padding: 36px 24px 32px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 260px; height: 260px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .header::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .header-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    color: #fff;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 14px;
+  }
+  .header h1 {
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(22px, 5vw, 34px);
+    font-weight: 800;
+    color: #fff;
+    line-height: 1.2;
+    margin-bottom: 6px;
+  }
+  .header h1 span { color: #7dd3fc; }
+  .header p.subtitle {
+    color: rgba(255,255,255,0.75);
+    font-size: 15px;
+    max-width: 520px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  /* ── AVISO VIGENCIA ── */
+  .validity-bar {
+    background: #fff8e1;
+    border-bottom: 2px solid var(--lipigas-primary);
+    padding: 10px 24px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 500;
+    color: #7a5500;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .validity-bar .icon { font-size: 16px; }
+
+  /* ── CONTAINER ── */
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 32px 20px 60px;
+  }
+
+  /* ── INTRO ── */
+  .intro-box {
+    background: var(--surface);
+    border-radius: var(--radius);
+    padding: 24px 28px;
+    margin-bottom: 32px;
+    box-shadow: var(--shadow);
+    border-left: 4px solid var(--gasco-primary);
+    font-size: 14.5px;
+    line-height: 1.75;
+    color: #334155;
+  }
+  .intro-box strong { color: var(--text); }
+
+  /* ── SECTION TITLE ── */
+  .section-title {
+    font-family: 'Sora', sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 16px;
+  }
+
+  /* ── CARDS GRID ── */
+  .cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 24px;
+    margin-bottom: 32px;
+  }
+
+  /* ── COMPANY CARD ── */
+  .company-card {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+  }
+  .company-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 32px rgba(0,0,0,0.13);
+  }
+
+  .card-header {
+    padding: 20px 24px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .card-logo {
+    width: 54px; height: 54px;
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Sora', sans-serif;
+    font-weight: 800;
+    font-size: 18px;
+    flex-shrink: 0;
+    color: #fff;
+  }
+  .gasco .card-logo { background: var(--gasco-primary); }
+  .lipigas .card-logo { background: var(--lipigas-primary); color: var(--lipigas-dark); }
+
+  .card-header-text h2 {
+    font-family: 'Sora', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.1;
+  }
+  .gasco .card-header-text h2 { color: var(--gasco-primary); }
+  .lipigas .card-header-text h2 { color: var(--lipigas-dark); }
+
+  .card-header-text .validity-tag {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--muted);
+    margin-top: 3px;
+  }
+  .validity-ok { color: var(--green) !important; font-weight: 600 !important; }
+
+  /* ── PRICE TABLE ── */
+  .price-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+  }
+  .price-table thead tr {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .price-table thead th {
+    padding: 8px 24px;
+    text-align: left;
+  }
+  .price-table thead th:last-child { text-align: right; }
+  .price-table thead th:nth-child(2),
+  .price-table thead th:nth-child(3) { text-align: right; }
+
+  .price-table tbody tr {
+    border-top: 1px solid var(--border);
+    transition: background 0.15s;
+  }
+  .price-table tbody tr:hover { background: #f8fafc; }
+  .price-table tbody td {
+    padding: 11px 24px;
+    vertical-align: middle;
+  }
+  .price-table tbody td:last-child { text-align: right; }
+  .price-table tbody td:nth-child(2),
+  .price-table tbody td:nth-child(3) { text-align: right; }
+
+  .format-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .format-badge .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    flex-shrink: 0;
+  }
+  .gasco .dot { background: var(--gasco-primary); }
+  .lipigas .dot { background: var(--lipigas-primary); }
+
+  .precio-normal { color: var(--muted); text-decoration: line-through; font-size: 12.5px; }
+  .precio-descuento { color: var(--muted); font-size: 12.5px; }
+  .precio-final {
+    font-family: 'Sora', sans-serif;
+    font-weight: 700;
+    font-size: 15px;
+  }
+  .gasco .precio-final { color: var(--gasco-primary); }
+  .lipigas .precio-final { color: var(--lipigas-dark); }
+
+  .card-footer {
+    padding: 14px 24px;
+    font-size: 12.5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .gasco .card-footer { background: var(--gasco-light); color: var(--gasco-primary); }
+  .lipigas .card-footer { background: var(--lipigas-light); color: #7a5500; }
+
+  /* ── CTA FORMULARIO ── */
+  .cta-section {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 28px 28px;
+    margin-bottom: 28px;
+  }
+  .cta-section h3 {
+    font-family: 'Sora', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+  .cta-section p {
+    font-size: 14px;
+    color: var(--muted);
+    line-height: 1.65;
+    margin-bottom: 20px;
+    max-width: 600px;
+  }
+  .cta-steps {
+    list-style: none;
+    margin-bottom: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .cta-steps li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 14px;
+    color: #334155;
+    line-height: 1.55;
+  }
+  .step-num {
+    width: 24px; height: 24px;
+    border-radius: 50%;
+    background: #0055a5;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .cta-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 24px;
+    border-radius: 10px;
+    font-family: 'Sora', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: opacity 0.15s, transform 0.15s;
+    cursor: pointer;
+  }
+  .btn:hover { opacity: 0.88; transform: translateY(-1px); }
+  .btn-gasco { background: var(--gasco-primary); color: #fff; }
+  .btn-note {
+    background: #f1f5f9;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 500;
+    padding: 10px 16px;
+    border-radius: 8px;
+    display: flex; align-items: center;
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  /* ── IMPORTANTE ── */
+  .important-box {
+    background: #fff7ed;
+    border: 1px solid #fed7aa;
+    border-radius: var(--radius);
+    padding: 20px 24px;
+    margin-bottom: 28px;
+  }
+  .important-box h4 {
+    font-family: 'Sora', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: #9a3412;
+    margin-bottom: 12px;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .important-box ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .important-box ul li {
+    font-size: 13.5px;
+    color: #7c2d12;
+    line-height: 1.6;
+    padding-left: 18px;
+    position: relative;
+  }
+  .important-box ul li::before {
+    content: '→';
+    position: absolute;
+    left: 0;
+    font-weight: 700;
+  }
+
+  /* ── FOOTER ── */
+  .footer {
+    text-align: center;
+    font-size: 12px;
+    color: var(--muted);
+    padding: 24px 20px;
+    border-top: 1px solid var(--border);
+    background: var(--surface);
+  }
+  .footer strong { color: var(--text); }
+
+  /* ── CALCULADORA ── */
+  .calc-section {
+    background: var(--surface);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 28px 28px 24px;
+    margin-bottom: 32px;
+  }
+  .calc-section h3 {
+    font-family: 'Sora', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--text);
+  }
+  .calc-section > p {
+    font-size: 13.5px;
+    color: var(--muted);
+    margin-bottom: 20px;
+  }
+  .calc-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 22px;
+  }
+  .calc-tab {
+    flex: 1;
+    padding: 11px 16px;
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    background: #f8fafc;
+    font-family: 'Sora', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.18s;
+    color: var(--muted);
+    text-align: center;
+  }
+  .calc-tab:hover { border-color: #94a3b8; color: var(--text); }
+  .calc-tab.active-gasco {
+    background: var(--gasco-light);
+    border-color: var(--gasco-primary);
+    color: var(--gasco-primary);
+  }
+  .calc-tab.active-lipigas {
+    background: var(--lipigas-light);
+    border-color: var(--lipigas-primary);
+    color: #7a5500;
+  }
+  .calc-panel { display: none; }
+  .calc-panel.visible { display: block; }
+
+  .calc-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .calc-row {
+    display: grid;
+    grid-template-columns: 1fr 120px 130px;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 16px;
+    background: #f8fafc;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+  .calc-row-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text);
+  }
+  .calc-row-label span {
+    display: block;
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--muted);
+    margin-top: 2px;
+  }
+  .calc-qty {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    justify-content: center;
+  }
+  .calc-qty button {
+    width: 28px; height: 28px;
+    border-radius: 7px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    color: var(--text);
+    display: flex; align-items: center; justify-content: center;
+    transition: background 0.15s;
+    line-height: 1;
+  }
+  .calc-qty button:hover { background: #e2e8f0; }
+  .calc-qty input {
+    width: 38px;
+    text-align: center;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 5px 4px;
+    font-family: 'Sora', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text);
+    background: var(--surface);
+  }
+  .calc-qty input:focus { outline: none; border-color: #94a3b8; }
+  .calc-row-subtotal {
+    font-family: 'Sora', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    text-align: right;
+    color: var(--text);
+  }
+  .calc-total-bar {
+    background: linear-gradient(135deg, #0a2d5e, #1354a0);
+    border-radius: 12px;
+    padding: 16px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .calc-total-bar .label {
+    font-family: 'Sora', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.8);
+  }
+  .calc-total-bar .amount {
+    font-family: 'Sora', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    color: #fff;
+    letter-spacing: -0.5px;
+  }
+  .calc-reset {
+    margin-top: 12px;
+    background: none;
+    border: none;
+    font-size: 12.5px;
+    color: var(--muted);
+    cursor: pointer;
+    text-decoration: underline;
+    padding: 0;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .calc-reset:hover { color: var(--text); }
+
+  @media (max-width: 600px) {
+    .header { padding: 28px 16px 24px; }
+    .container { padding: 20px 14px 40px; }
+    .price-table tbody td,
+    .price-table thead th { padding: 10px 14px; }
+    .card-footer, .cta-section, .important-box, .calc-section { padding: 16px; }
+    .calc-row { grid-template-columns: 1fr 100px 100px; gap: 8px; }
+    .calc-tabs { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="header">
+  <div class="header-badge">Convenio FENATRAVI · Beneficio Asociados</div>
+  <h1>Precios de Gas <span>Convenio</span></h1>
+  <p class="subtitle">Asociación de Funcionarios <strong style="color:#fff">Somos SERVIU Araucanía</strong> — Cotizaciones vigentes para asociados</p>
+</div>
+
+<!-- AVISO VIGENCIA -->
+<div class="validity-bar">
+  <span class="icon">⚠️</span>
+  <span>Precios <strong>vigentes hasta el 31 de marzo (GASCO)</strong> y <strong>01 de abril de 2026 (LIPIGAS)</strong>. Solicita tu pedido antes de esas fechas.</span>
+</div>
+
+<div class="container">
+
+  <!-- INTRO -->
+  <div class="intro-box">
+    Estimada/o asociada/o, a través del <strong>convenio de FENATRAVI</strong> con las compañías GASCO y LIPIGAS, 
+    puedes adquirir gas a <strong>precios preferenciales</strong>. A continuación encontrarás las tarifas vigentes 
+    para cada compañía y el formulario para consolidar tu pedido. Puedes hacer pedidos en ambas compañías, 
+    pero debes completar <strong>un formulario por separado para cada una</strong>.
+  </div>
+
+  <!-- PRECIOS -->
+  <p class="section-title">📋 Tarifas vigentes por compañía</p>
+
+  <div class="cards-grid">
+
+    <!-- GASCO -->
+    <div class="company-card gasco">
+      <div class="card-header">
+        <div class="card-logo">G</div>
+        <div class="card-header-text">
+          <h2>GASCO</h2>
+          <div class="validity-tag validity-ok">✓ Válido hasta 31 de marzo 2026</div>
+        </div>
+      </div>
+      <table class="price-table">
+        <thead>
+          <tr>
+            <th>Formato</th>
+            <th>Precio normal</th>
+            <th>Descuento</th>
+            <th>Precio convenio</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="format-badge"><span class="dot"></span>5 kg</span></td>
+            <td><span class="precio-normal">$11.700</span></td>
+            <td><span class="precio-descuento">−$2.925</span></td>
+            <td><span class="precio-final">$8.775</span></td>
+          </tr>
+          <tr>
+            <td><span class="format-badge"><span class="dot"></span>11 kg</span></td>
+            <td><span class="precio-normal">$21.400</span></td>
+            <td><span class="precio-descuento">−$5.350</span></td>
+            <td><span class="precio-final">$16.050</span></td>
+          </tr>
+          <tr>
+            <td><span class="format-badge"><span class="dot"></span>15 kg</span></td>
+            <td><span class="precio-normal">$25.600</span></td>
+            <td><span class="precio-descuento">−$6.400</span></td>
+            <td><span class="precio-final">$19.200</span></td>
+          </tr>
+          <tr>
+            <td><span class="format-badge"><span class="dot"></span>45 kg</span></td>
+            <td><span class="precio-normal">$81.900</span></td>
+            <td><span class="precio-descuento">−$20.475</span></td>
+            <td><span class="precio-final">$61.425</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="card-footer">
+        💡 Precios incluyen IVA. Descuento aproximado del 25%.
+      </div>
+    </div>
+
+    <!-- LIPIGAS -->
+    <div class="company-card lipigas">
+      <div class="card-header">
+        <div class="card-logo">L</div>
+        <div class="card-header-text">
+          <h2>LIPIGAS</h2>
+          <div class="validity-tag validity-ok">✓ Válido hasta 01 de abril 2026</div>
+        </div>
+      </div>
+      <table class="price-table">
+        <thead>
+          <tr>
+            <th>Formato</th>
+            <th colspan="2" style="text-align:right">—</th>
+            <th>Precio convenio</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><span class="format-badge"><span class="dot"></span>5 kg</span></td>
+            <td colspan="2" style="text-align:right"><span style="font-size:12px;color:#94a3b8">Precio neto convenio</span></td>
+            <td><span class="precio-final">$7.885</span></td>
+          </tr>
+          <tr>
+            <td><span class="format-badge"><span class="dot"></span>11 kg</span></td>
+            <td colspan="2" style="text-align:right"><span style="font-size:12px;color:#94a3b8">Precio neto convenio</span></td>
+            <td><span class="precio-final">$13.210</span></td>
+          </tr>
+          <tr>
+            <td><span class="format-badge"><span class="dot"></span>15 kg</span></td>
+            <td colspan="2" style="text-align:right"><span style="font-size:12px;color:#94a3b8">Precio neto convenio</span></td>
+            <td><span class="precio-final">$18.189</span></td>
+          </tr>
+          <tr>
+            <td><span class="format-badge"><span class="dot"></span>45 kg</span></td>
+            <td colspan="2" style="text-align:right"><span style="font-size:12px;color:#94a3b8">Precio neto convenio</span></td>
+            <td><span class="precio-final">$53.955</span></td>
+          </tr>
+        </tbody>
+      </table>
+      <div class="card-footer">
+        💡 Cotización válida hasta 01/04/2026. Precios sujetos a variación de combustibles.
+      </div>
+    </div>
+
+  </div><!-- /cards-grid -->
+
+  <!-- CALCULADORA -->
+  <p class="section-title">🧮 Calculadora de pedido</p>
+  <div class="calc-section">
+    <h3>Calcula tu monto total</h3>
+    <p>Selecciona la compañía, indica la cantidad de unidades por formato y el total se calcula automáticamente.</p>
+
+    <div class="calc-tabs">
+      <button class="calc-tab active-gasco" onclick="switchCalc('gasco', this)">⚪ GASCO</button>
+      <button class="calc-tab" onclick="switchCalc('lipigas', this)">🟡 LIPIGAS</button>
+    </div>
+
+    <!-- PANEL GASCO -->
+    <div class="calc-panel visible" id="calc-gasco">
+      <div class="calc-rows">
+        <div class="calc-row">
+          <div class="calc-row-label">5 kg <span>$8.775 c/u</span></div>
+          <div class="calc-qty">
+            <button onclick="change('g5',-1)">−</button>
+            <input type="number" id="g5" value="0" min="0" oninput="calcTotal('gasco')">
+            <button onclick="change('g5',1)">+</button>
+          </div>
+          <div class="calc-row-subtotal" id="sub-g5">$0</div>
+        </div>
+        <div class="calc-row">
+          <div class="calc-row-label">11 kg <span>$16.050 c/u</span></div>
+          <div class="calc-qty">
+            <button onclick="change('g11',-1)">−</button>
+            <input type="number" id="g11" value="0" min="0" oninput="calcTotal('gasco')">
+            <button onclick="change('g11',1)">+</button>
+          </div>
+          <div class="calc-row-subtotal" id="sub-g11">$0</div>
+        </div>
+        <div class="calc-row">
+          <div class="calc-row-label">15 kg <span>$19.200 c/u</span></div>
+          <div class="calc-qty">
+            <button onclick="change('g15',-1)">−</button>
+            <input type="number" id="g15" value="0" min="0" oninput="calcTotal('gasco')">
+            <button onclick="change('g15',1)">+</button>
+          </div>
+          <div class="calc-row-subtotal" id="sub-g15">$0</div>
+        </div>
+        <div class="calc-row">
+          <div class="calc-row-label">45 kg <span>$61.425 c/u</span></div>
+          <div class="calc-qty">
+            <button onclick="change('g45',-1)">−</button>
+            <input type="number" id="g45" value="0" min="0" oninput="calcTotal('gasco')">
+            <button onclick="change('g45',1)">+</button>
+          </div>
+          <div class="calc-row-subtotal" id="sub-g45">$0</div>
+        </div>
+      </div>
+      <div class="calc-total-bar">
+        <span class="label">Total pedido GASCO</span>
+        <span class="amount" id="total-gasco">$0</span>
+      </div>
+      <button class="calc-reset" onclick="resetCalc('gasco')">↺ Limpiar cálculo</button>
+    </div>
+
+    <!-- PANEL LIPIGAS -->
+    <div class="calc-panel" id="calc-lipigas">
+      <div class="calc-rows">
+        <div class="calc-row">
+          <div class="calc-row-label">5 kg <span>$7.885 c/u</span></div>
+          <div class="calc-qty">
+            <button onclick="change('l5',-1)">−</button>
+            <input type="number" id="l5" value="0" min="0" oninput="calcTotal('lipigas')">
+            <button onclick="change('l5',1)">+</button>
+          </div>
+          <div class="calc-row-subtotal" id="sub-l5">$0</div>
+        </div>
+        <div class="calc-row">
+          <div class="calc-row-label">11 kg <span>$13.210 c/u</span></div>
+          <div class="calc-qty">
+            <button onclick="change('l11',-1)">−</button>
+            <input type="number" id="l11" value="0" min="0" oninput="calcTotal('lipigas')">
+            <button onclick="change('l11',1)">+</button>
+          </div>
+          <div class="calc-row-subtotal" id="sub-l11">$0</div>
+        </div>
+        <div class="calc-row">
+          <div class="calc-row-label">15 kg <span>$18.189 c/u</span></div>
+          <div class="calc-qty">
+            <button onclick="change('l15',-1)">−</button>
+            <input type="number" id="l15" value="0" min="0" oninput="calcTotal('lipigas')">
+            <button onclick="change('l15',1)">+</button>
+          </div>
+          <div class="calc-row-subtotal" id="sub-l15">$0</div>
+        </div>
+        <div class="calc-row">
+          <div class="calc-row-label">45 kg <span>$53.955 c/u</span></div>
+          <div class="calc-qty">
+            <button onclick="change('l45',-1)">−</button>
+            <input type="number" id="l45" value="0" min="0" oninput="calcTotal('lipigas')">
+            <button onclick="change('l45',1)">+</button>
+          </div>
+          <div class="calc-row-subtotal" id="sub-l45">$0</div>
+        </div>
+      </div>
+      <div class="calc-total-bar">
+        <span class="label">Total pedido LIPIGAS</span>
+        <span class="amount" id="total-lipigas">$0</span>
+      </div>
+      <button class="calc-reset" onclick="resetCalc('lipigas')">↺ Limpiar cálculo</button>
+    </div>
+  </div>
+
+  <!-- CTA FORMULARIO -->
+  <div class="cta-section">
+    <h3>📝 ¿Cómo hacer tu pedido?</h3>
+    <p>Para consolidar el pedido de la asociación, completa el formulario según la compañía de tu preferencia. Si quieres comprar en ambas, completa <strong>un formulario por cada una</strong>.</p>
+    <ol class="cta-steps">
+      <li><span class="step-num">1</span>Selecciona la compañía de tu preferencia (GASCO o LIPIGAS).</li>
+      <li><span class="step-num">2</span>Ingresa tu nombre completo y las cantidades de gas por formato.</li>
+      <li><span class="step-num">3</span>Usa la calculadora de arriba para obtener el monto total a pagar.</li>
+      <li><span class="step-num">4</span>Realiza la transferencia al número de cuenta indicado en el correo informativo del Tesorero.</li>
+      <li><span class="step-num">5</span>Adjunta el comprobante de transferencia directamente en el formulario.</li>
+    </ol>
+    <div class="cta-buttons">
+      <!-- ⚠️ REEMPLAZA EL ATRIBUTO href CON EL LINK REAL DE GOOGLE FORMS -->
+      <a href="https://forms.office.com/r/YvAFYmLwwq" target="_blank" class="btn btn-gasco">
+        📋 Completar formulario de pedido
+      </a>
+      <div class="btn-note">
+        ⚠️ Un formulario por compañía si compras en ambas
+      </div>
+    </div>
+  </div>
+
+  <!-- IMPORTANTE -->
+  <div class="important-box">
+    <h4>⚠️ Importante — Lee antes de hacer tu pedido</h4>
+    <ul>
+      <li>Los precios son exclusivos para asociados de <strong>Somos SERVIU Araucanía</strong>, en virtud del convenio con FENATRAVI.</li>
+      <li>La transferencia debe realizarse hasta el <strong>jueves 24/03/2026</strong>, al número de cuenta de siempre — <strong>Banco Falabella</strong>.</li>
+      <li>Si deseas hacer pedidos en <strong>ambas compañías</strong>, debes completar un formulario separado para cada una.</li>
+
+    </ul>
+  </div>
+
+</div><!-- /container -->
+
+<!-- FOOTER -->
+<div class="footer">
+  <strong>Asociación de Funcionarios Somos SERVIU Araucanía</strong> · Afiliada a FENATRAVI<br>
+  Página informativa de uso interno · Precios válidos según documentos de cotización vigentes al 05/03/2026
+</div>
+
+<script>
+  const prices = {
+    gasco:  { g5: 8775,  g11: 16050, g15: 19200, g45: 61425 },
+    lipigas:{ l5: 7885,  l11: 13210, l15: 18189, l45: 53955 }
+  };
+
+  function fmt(n) {
+    return '$' + n.toLocaleString('es-CL');
+  }
+
+  function calcTotal(company) {
+    const keys = Object.keys(prices[company]);
+    let total = 0;
+    keys.forEach(k => {
+      const qty = Math.max(0, parseInt(document.getElementById(k).value) || 0);
+      const sub = qty * prices[company][k];
+      document.getElementById('sub-' + k).textContent = fmt(sub);
+      total += sub;
+    });
+    document.getElementById('total-' + company).textContent = fmt(total);
+  }
+
+  function change(id, delta) {
+    const el = document.getElementById(id);
+    const val = Math.max(0, (parseInt(el.value) || 0) + delta);
+    el.value = val;
+    const company = id.startsWith('g') ? 'gasco' : 'lipigas';
+    calcTotal(company);
+  }
+
+  function resetCalc(company) {
+    const keys = Object.keys(prices[company]);
+    keys.forEach(k => {
+      document.getElementById(k).value = 0;
+      document.getElementById('sub-' + k).textContent = '$0';
+    });
+    document.getElementById('total-' + company).textContent = '$0';
+  }
+
+  function switchCalc(company, btn) {
+    document.querySelectorAll('.calc-tab').forEach(t => {
+      t.classList.remove('active-gasco', 'active-lipigas');
+    });
+    btn.classList.add('active-' + company);
+    document.querySelectorAll('.calc-panel').forEach(p => p.classList.remove('visible'));
+    document.getElementById('calc-' + company).classList.add('visible');
+  }
+</script>
+</body>
+</html>
